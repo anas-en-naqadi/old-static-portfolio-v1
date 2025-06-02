@@ -1,0 +1,1843 @@
+* {
+    padding: 0px;
+    margin: 0px;
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+.left{
+    opacity:0;
+    transform: translateX(-100%);
+    transition:all 1s;
+
+}
+.top{
+    opacity:0;
+    transform: translateY(-100%);
+    transition:all 1s;
+
+}
+.bottom{
+    opacity:0;
+    transform: translateY(100%);
+    transition:all 1s;
+
+}
+.right{
+  
+    opacity:0;
+    transform: translateX(100%);
+    transition:all 1s;
+
+}
+
+.show{
+    opacity:1;
+    transform: translateX(0) translateY(0);
+}
+:root {
+    /* Light mode variables */
+    --background-color-light: #ffffff;
+    --text-color-light: #333333;
+    --secondary-text-light: #666666;
+    --accent-color-light: #ff3333; /* Red accent for light mode */
+    --link-color-light: #333333;
+    --link-hover-light: #ff3333; /* Red hover for light mode */
+    --button-background-light: #ff3333; /* Red button for light mode */
+    --button-text-light: #ffffff;
+    --button-hover-light: #e62e2e;
+    --header-background-light: rgba(255, 255, 255, 0.95);
+    --card-background-light: #ffffff;
+    --card-shadow-light: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --border-color-light: #eeeeee;
+    --input-background-light: #ffffff;
+    --input-border-light: #dddddd;
+    
+    /* Dark mode variables */
+    --background-color-dark: #121212;
+    --text-color-dark: #f5f5f5; /* Increased brightness for better readability */
+    --secondary-text-dark: #c0c0c0; /* Increased brightness for better readability */
+    --accent-color-dark: #ff6060; /* Brighter red for dark mode with better contrast */
+    --link-color-dark: #e8e8e8; /* Brighter for better visibility */
+    --link-hover-dark: #ff6060;
+    --button-background-dark: #ff6060;
+    --button-text-dark: #ffffff;
+    --button-hover-dark: #ff7878;
+    --header-background-dark: rgba(22, 22, 22, 0.97); /* Slightly more opaque for better contrast */
+    --card-background-dark: #1e1e1e;
+    --card-shadow-dark: 0 5px 15px rgba(0, 0, 0, 0.4); /* Stronger shadow for better depth */
+    --border-color-dark: #555555; /* More visible borders */
+    --input-background-dark: #2d2d2d;
+    --input-border-dark: #555555; /* More visible borders */
+  }
+
+  /* Base styles to apply to everything */
+  body {
+    color: var(--text-color-light);
+    background-color: var(--background-color-light);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    min-height: 100vh; /* Ensure full height coverage */
+  }
+  
+  /* Dark mode styles */
+  body.dark-mode {
+    background-color: var(--background-color-dark);
+    color: var(--text-color-dark);
+  }
+  
+  /* Header styles */
+  header {
+    background-color: var(--header-background-light);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  body.dark-mode header {
+    background-color: var(--header-background-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Navigation styles */
+  nav h3 {
+    color: var(--accent-color-light);
+    transition: color 0.3s ease;
+  }
+  
+  body.dark-mode nav h3 {
+    color: var(--accent-color-dark);
+  }
+  
+  #nav-list li a {
+    color: var(--link-color-light);
+    transition: color 0.3s ease;
+  }
+  
+  #nav-list li a:hover,
+  #nav-list li a.active {
+    color: var(--accent-color-light);
+  }
+  
+  body.dark-mode #nav-list li a {
+    color: var(--link-color-dark);
+  }
+  
+  body.dark-mode #nav-list li a:hover,
+  body.dark-mode #nav-list li a.active {
+    color: var(--accent-color-dark);
+  }
+
+  /* Text styles */
+  section h1,
+  h3,
+  h4 {
+    color: var(--text-color-light);
+    transition: color 0.3s ease;
+  }
+  
+  section h1 span,
+  section h3 span {
+    color: var(--accent-color-light);
+    transition: color 0.3s ease;
+  }
+  
+  p {
+    color: var(--secondary-text-light);
+    transition: color 0.3s ease;
+  }
+  
+  body.dark-mode section h1,
+  body.dark-mode h3,
+  body.dark-mode h4 {
+    color: var(--text-color-dark);
+  }
+  
+  body.dark-mode section h1 span,
+  body.dark-mode section h3 span {
+    color: var(--accent-color-dark);
+  }
+  
+  body.dark-mode p {
+    color: var(--secondary-text-dark);
+  }
+  
+  /* Card styles */
+  .serv,
+  .contact-cont form {
+    background-color: var(--card-background-light);
+    box-shadow: var(--card-shadow-light);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+  }
+  
+  body.dark-mode .serv,
+  body.dark-mode .contact-cont form {
+    background-color: var(--card-background-dark);
+    box-shadow: var(--card-shadow-dark);
+  }
+  
+  /* Project cards - transparent background to match main background */
+  .project,
+  .proj {
+    background-color: transparent;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--border-color-light);
+    box-shadow: var(--card-shadow-light);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  body.dark-mode .project,
+  body.dark-mode .proj {
+    border-color: var(--border-color-dark);
+    box-shadow: var(--card-shadow-dark);
+  }
+  
+  /* Button styles */
+  button {
+    background-color: var(--button-background-light);
+    color: var(--button-text-light);
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: var(--button-hover-light);
+  }
+  
+  body.dark-mode button {
+    background-color: var(--button-background-dark);
+    color: var(--button-text-dark);
+  }
+  
+  body.dark-mode button:hover {
+    background-color: var(--button-hover-dark);
+  }
+  
+  /* Input styles */
+  input,
+  textarea {
+    background-color: var(--input-background-light);
+    color: var(--text-color-light);
+    border: 1px solid var(--input-border-light);
+    transition: border-color 0.3s ease, background-color 0.4s ease, color 0.4s ease, box-shadow 0.3s ease;
+  }
+  
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent-color-light);
+    box-shadow: 0 0 0 2px rgba(255, 51, 51, 0.2);
+  }
+  
+  body.dark-mode input:focus,
+  body.dark-mode textarea:focus {
+    border-color: var(--accent-color-dark);
+    box-shadow: 0 0 0 2px rgba(255, 96, 96, 0.25);
+  }
+  
+  body.dark-mode input, 
+  body.dark-mode textarea {
+    background-color: var(--input-background-dark);
+    color: var(--text-color-dark);
+    border: 1px solid var(--input-border-dark);
+  }
+  
+  /* Footer styles */
+  footer {
+    background-color: transparent;
+    transition: color 0.3s ease;
+    padding: 15px 0;
+  }
+  
+  footer .foot {
+    text-align: center;
+  }
+  
+  footer .foot p {
+    color: var(--text-color-light);
+    font-size: 14px;
+    transition: color 0.3s ease;
+  }
+  
+  body.dark-mode footer .foot p {
+    color: var(--text-color-dark);
+  }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow-x: hidden;
+    background-image: url("../icons/4ro2jl0w.bmp");
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: var(--background-color-light);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body.dark-mode {
+    background-color: var(--background-color-dark);
+    /* Darker overlay for the background image in dark mode */
+    background-image: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.85)), url("../icons/4ro2jl0w.bmp");
+    background-attachment: fixed;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+
+/* nav */
+
+nav ul li>a:active {
+  color: red;
+}
+
+
+.checkbtn {
+    font-size: 30px;
+    color: var(--text-color-light);
+    float: right;
+    line-height: 60px;
+    margin-right: 40px;
+    cursor: pointer;
+    display: none;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .checkbtn {
+    color: var(--text-color-dark);
+}
+
+#checki {
+    display: none;
+}
+
+#nav-list {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    transition: all .45s ease;
+
+
+
+}
+#nav-list li:last-child {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+#nav-list li:last-child:hover {
+    transform: scale(1.1);
+}
+
+#nav-list li:last-child i:first-child {
+    color: var(--text-color-light);
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+#nav-list li:last-child i:last-child {
+    color: var(--accent-color-dark);
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+/* Add a subtle glow effect on hover */
+#nav-list li:last-child:hover i:first-child {
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.3));
+}
+
+#nav-list li:last-child:hover i:last-child {
+    filter: drop-shadow(0 0 3px var(--accent-color-dark));
+}
+
+ @media (max-width:991px) {
+    .checkbtn {
+        display: flex;
+        color: rgb(62, 61, 61);
+        z-index: 350;
+        position: absolute;
+        right: -20px;
+        top: 15px;
+        position: fixed;
+
+    }
+
+    #nav-list {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        left: 0;
+        border-top: 1px solid var(--border-color-light);
+        top: 60px;
+        width: 100%;
+        z-index: 400;
+        height: fit-content;
+        background-color: var(--header-background-light);
+        padding: 15px 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    body.dark-mode #nav-list {
+        background-color: var(--header-background-dark);
+        border-top: 1px solid var(--border-color-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    header nav {
+        background-color: var(--header-background-light);
+        z-index: 300;
+        transition: background-color 0.3s ease;
+    }
+    
+    body.dark-mode header nav {
+        background-color: var(--header-background-dark);
+    }
+
+    header nav li:hover {
+
+
+        text-align: center;
+    width:100%;
+ 
+    }
+
+    header nav a:hover {
+        color: rgb(62, 61, 61);
+
+
+    }
+
+    header nav a {
+        color: var(--secondary-text-light);
+        font-size: 17px;
+    }
+
+    header nav a h3 {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: rgb(62, 61, 61);
+        font-size: 23px;
+        font-weight: 700;
+        position: absolute;
+        left: 10px;
+        top: 13px;
+
+    }
+
+    body {
+        overflow-x: none;
+        scroll-behavior: smooth;
+    }
+
+
+} 
+
+#nav-list li {
+    list-style: none;
+  padding: 6px;
+    text-align: center;
+}
+
+a {
+    text-decoration: none;
+    color: var(--link-color-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode a {
+    color: var(--link-color-dark);
+}
+
+a:hover {
+    color: var(--link-hover-light);
+}
+
+body.dark-mode a:hover {
+    color: var(--link-hover-dark);
+}
+
+nav #nav-list li a:hover,
+nav #nav-list li a.active {
+    color: var(--link-hover-light);
+}
+
+body.dark-mode nav #nav-list li a:hover,
+body.dark-mode nav #nav-list li a.active {
+    color: var(--link-hover-dark);
+}
+
+nav h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color-light); /* Changed from specific rgb to variable */
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode nav h3 {
+    color: var(--accent-color-dark); /* Using accent for dark mode as per previous logic */
+}
+
+nav {
+    margin-top: -1px;
+    display: flex;
+    flex-direction: row;
+    background-color: var(--header-background-light);
+    gap: 605px;
+    justify-content: space-around;
+    width: 100%;
+    height: 60px;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    position: fixed;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode nav {
+    background-color: var(--header-background-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/*section */
+#home {
+    display: flex;
+    gap: 100px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    height: 750px;
+    background-color: transparent;
+}
+
+#sec1 {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-left: 40px;
+    margin-top: 220px;
+}
+
+#sec1 h3 {
+    font-family: sans-serif;
+    color: var(--text-color-light);
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #sec1 h3 {
+    color: var(--text-color-dark);
+}
+
+#sec1 h1 {
+    font-size: 80px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#sec1 p {
+    font-size: 15px;
+    line-height: 25px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#sec1 h1>span {
+    color: red;
+}
+
+.prof-img img {
+    margin-top: 23px;
+    width: 690px;
+    border-radius: 8px;
+
+}
+
+.icons {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+}
+
+.icons a img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+
+}
+
+/*  about  */
+
+#about {
+    height: 750px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+}
+
+
+
+.container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 28px;
+    align-items: center;
+}
+
+.me-img img {
+    margin-top: 50px;
+    height: 580px;
+    width: 550px;
+    border-radius: 6px;
+}
+
+.info-data h3 {
+    font-size: 50px;
+    margin-top: 50px;
+
+    font-weight: 600;
+    font-family: sans-serif;
+}
+
+.info-data h3 span {
+    color: var(--accent-color-light);
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .info-data h3 span {
+    color: var(--accent-color-dark);
+}
+
+.info-data h4 {
+    font-family: tahoma;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 15px;
+    margin-bottom: 35px;
+}
+
+.info-data p {
+    font-family: sans-serif;
+    font-size: 16px;
+    line-height: 26px;
+    width: 400px;
+}
+.info-data p span{
+    color: var(--accent-color-light);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .info-data p span {
+    color: var(--accent-color-dark);
+}
+.info-data button {
+    width: 180px;
+    background-color: var(--button-background-light);
+    height: 45px;
+    color: var(--button-text-light);
+    font-size: 16px;
+    font-family: tahoma;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    border: 1px solid var(--border-color-light);
+    border-radius:39px;
+    margin-top: 14px;
+    margin-left: 90px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .info-data button {
+    background-color: var(--button-background-dark);
+    color: var(--button-text-dark);
+}
+
+.info-data button:hover {
+    background-color: var(--button-hover-light);
+}
+
+body.dark-mode .info-data button:hover {
+    background-color: var(--button-hover-dark);
+}
+
+/* sevice section */
+
+#services {
+    height: 750px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: transparent;
+}
+
+#services>h1 {
+    font-size: 50px;
+    font-weight: 750;
+    margin-bottom: 130px;
+    font-family: sans-serif;
+}
+
+#services>h1>span {
+    color: var(--accent-color-light);
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #services>h1>span {
+    color: var(--accent-color-dark);
+}
+
+.serv-cont {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.serv {
+    border: 1px solid var(--accent-color-light);
+    border-radius: 4px;
+    text-align: center;
+    display: flex;
+    background-color: var(--card-background-light);
+    flex-direction: column;
+    gap: 20px;
+    height: 320px;
+    width: 260px;
+    padding: 20px;
+    margin-top: -70px;
+    transition: transform 1s ease;
+    
+}
+
+body.dark-mode .serv {
+    background-color: var(--card-background-dark);
+    border: 1px solid var(--accent-color-dark);
+}
+
+.serv:hover {
+    transform: translateY(20px);
+}
+
+.serv img:first-child {
+    width: 30px;
+    height: 30px;
+    margin-left: 5%;
+    margin-top: 13px;
+}
+
+.serv h3 {
+    font-size: 19px;
+    font-weight: bold;
+    font-family: sans-serif;
+
+}
+
+.serv p {
+    width: 250px;
+    margin-left:6px;
+    font-family: sans-serif;
+    font-size: 16px;
+    line-height: 23px;
+    text-align: center;
+    
+}
+
+.serv button {
+    width: 130px;
+    background-color: var(--button-background-light);
+    height: 35px;
+    color: var(--button-text-light);
+    font-size: 16px;
+    font-family: tahoma;
+    text-align: center;
+    border: 1px solid var(--border-color-light);
+    border-radius: 40px;
+cursor: pointer;
+    margin-left: 60px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .serv button {
+    background-color: var(--button-background-dark);
+    color: var(--button-text-dark);
+}
+
+.serv button:hover {
+    background-color: var(--button-hover-light);
+}
+
+body.dark-mode .serv button:hover {
+    background-color: var(--button-hover-dark);
+}
+/* projects section */
+
+#projects {
+    min-height: 690px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    background-color: transparent;
+    padding-top: 25px;
+    scroll-margin-top: 25px;
+}
+
+#projects>h1 {
+    margin-top: 50px;
+    font-family: sans-serif;
+    font-weight: 750;
+    font-size: 50px;
+
+}
+
+#projects>h1>span {
+    color: var(--accent-color-light);
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #projects>h1>span {
+    color: var(--accent-color-dark);
+}
+
+#projects a button{
+    margin-top: -40px;
+    width: 200px;
+    height: 45px;
+    font-size: 17px;
+    border-radius: 40px;
+    border: 1px solid var(--accent-color-light);
+    background-color: var(--button-background-light);
+    cursor: pointer;
+    color: var(--button-text-light);
+    font-weight: bold;
+    font-family: sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode #projects a button {
+    background-color: var(--button-background-dark);
+    color: var(--button-text-dark);
+    border: 1px solid var(--accent-color-dark);
+}
+
+#projects a button:hover {
+    opacity:70%;
+        background-color: var(--button-hover-light);
+    transition: transform 1s ease-in-out;
+    transform:skew(15deg);
+}
+
+body.dark-mode #projects a button:hover {
+    background-color: var(--button-hover-dark);
+}
+
+.proj-cont {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.proj {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background-color: transparent;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--border-color-light);
+    box-shadow: var(--card-shadow-light);
+    border-radius: 8px;
+    padding: 20px;
+    border-color: rgb(255, 52, 52);
+    box-sizing: border-box;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark-mode .proj {
+    background-color: var(--card-background-dark);
+    backdrop-filter: blur(5px);
+    border-color: rgb(255, 52, 52);
+    box-shadow: var(--card-shadow-dark);
+}
+
+.proj img {
+    height: 350px;
+    width: 100%;
+    border-radius: 6px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.proj:hover {
+    height: 350px;
+    border-radius: 4px;
+
+    /* Set the height to your desired value */
+}
+
+.proj:hover img {
+    transform: scale(1.1);
+    /* Adjust the scale factor as needed */
+}
+
+.layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 350px;
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.1), var(--accent-color-light));
+    padding: 20px;
+    box-sizing: border-box;
+    color: white;
+    transition: all 0.4s ease-in-out;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+body.dark-mode .layer {
+    background: linear-gradient(rgba(0, 0, 0, 0.1), var(--accent-color-dark));
+}
+
+.proj:hover .layer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.layer h5 {
+    font-size: 20px;
+    font-weight: 600;
+    font-family: sans-serif;
+    margin-bottom: 15px;
+    margin-top: 110px;
+}
+
+.layer p {
+    font-size: 1rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    line-height: 1.8;
+    margin-left: 10px;
+}
+
+.layer i {
+    height: 50px;
+    width: 50px;
+    font-size: 20px;
+    background-color: var(--background-color-light);
+    color: var(--text-color-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .layer i {
+    background-color: var(--background-color-dark);
+    color: var(--text-color-dark);
+}
+
+/* conatact me */
+
+#contact-me {
+    height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 120px;
+    background-color: transparent;
+}
+
+.contact-cont {
+    display: flex;
+    gap: 50px;
+}
+
+.inp-in {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inp-in textarea {
+    border-radius: 4px;
+    padding: 5px;
+    resize: none;
+    outline: none;
+    border: 1px solid var(--border-color-light);
+    background-color: var(--input-background-light);
+    color: var(--text-color-light);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode .inp-in textarea {
+    border: 1px solid var(--border-color-dark);
+    background-color: var(--input-background-dark);
+    color: var(--text-color-dark);
+}
+
+.inp-in input {
+    padding: 5px;
+    width: 500px;
+    height: 25px;
+    border-radius: 4px;
+    outline: none;
+    border: 1px solid var(--border-color-light);
+    background-color: var(--input-background-light);
+    color: var(--text-color-light);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode .inp-in input {
+    border: 1px solid var(--border-color-dark);
+    background-color: var(--input-background-dark);
+    color: var(--text-color-dark);
+}
+
+.inp-in button {
+    width: 120px;
+    text-align: center;
+    height: 40px;
+    color:var(--button-text-light);
+    border-radius: 6px;
+    border-style: none;
+    background-color: var(--button-background-light);
+    font-family: tahoma;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .inp-in button {
+    background-color: var(--button-background-dark);
+    color: var(--button-text-dark);
+}
+
+.inp-in button:hover {
+    background-color: var(--button-hover-light);
+}
+
+body.dark-mode .inp-in button:hover {
+    background-color: var(--button-hover-dark);
+}
+
+.contact-into>h1 {
+    font-family: sans-serif;
+    font-weight: 750;
+    margin-bottom: 20px;
+    font-size: 50px;
+    margin-top: -25px;
+}
+
+.contact-into>h1>span:first-child {
+    color: var(--accent-color-light);
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .contact-into>h1>span:first-child {
+    color: var(--accent-color-dark);
+}
+
+.contact-into>h4 {
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 50px;
+    font-family: sans-serif;
+
+}
+
+.contact-into p {
+    line-height: 30px;
+    font-size: 15px;
+    font-family: tahoma;
+    margin-bottom: 50px;
+}
+
+.contact-into .inf>span {
+    color: var(--secondary-text-light);
+    line-height: 40px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    font-family: sans-serif;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .contact-into .inf>span {
+    color: var(--secondary-text-dark);
+}
+
+.contact-into .inf>span>img {
+
+    margin-bottom: -7px;
+    margin-right: 5px;
+    height: 27px;
+    width: 27px;
+}
+
+/*footer */
+footer {
+    line-height: 30px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    background-color: transparent;
+    padding: 20px 0;
+    width: 100%;
+    position: relative;
+    margin-top: auto;
+    border-top: 1px solid var(--border-color-light);
+    transition: border-color 0.3s ease;
+}
+
+body.dark-mode footer {
+    border-top: 1px solid var(--border-color-dark);
+}
+
+footer .foot {
+    width: 100%;
+}
+
+footer .foot p {
+    color: var(--secondary-text-light);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode footer {
+    border-top: 1px solid var(--border-color-dark);
+}
+
+body.dark-mode footer .foot p {
+    color: var(--secondary-text-dark);
+}
+
+/* Contact Form Button */
+#contact-me .inp-in button#send-btn {
+    background-color: var(--button-background-light);
+    color: var(--button-text-light);
+    border: 1px solid var(--button-background-light);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    font-weight: bold;
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+#contact-me .inp-in button#send-btn:hover {
+    background-color: var(--button-hover-light);
+    border-color: var(--button-hover-light);
+}
+
+body.dark-mode #contact-me .inp-in button#send-btn {
+    background-color: var(--button-background-dark);
+    color: var(--button-text-dark);
+    border-color: var(--button-background-dark);
+}
+
+body.dark-mode #contact-me .inp-in button#send-btn:hover {
+    background-color: var(--button-hover-dark);
+    border-color: var(--button-hover-dark);
+}
+
+/*responcive*/
+
+@media only screen and (min-width: 768px) and (max-width: 1100px) {
+    /* Styles for devices with a minimum width of 768 pixels and a maximum width of 991 pixels */
+
+    main {
+        overflow: hidden;
+
+    }
+
+    body {
+        scroll-behavior: smooth;
+    }
+
+    #sec1 h3 {
+        font-family: sans-serif;
+    }
+
+    #sec1 h1 {
+        font-size: 60px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    #sec1 p {
+        font-size: 16px;
+        line-height: 22px;
+        width: 400px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    #sec1 {
+        margin-top: 160px;
+        width: 100%;
+        margin-left: 40px;
+    }
+
+    #home {
+        display: flex;
+
+        width: 100%;
+        gap: 0px;
+        margin-top: 100px;
+
+        flex-direction: row;
+
+        height: fit-content;
+
+    }
+
+    .prof-img img {
+
+        max-width: 130%;
+        height: 600px;
+
+
+
+
+    }
+
+    #services {
+
+        display: flex;
+        height: fit-content;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 200px;
+        flex-direction: column;
+    }
+
+    #services h1:first-child {
+        font-size: 37px;
+        font-weight: 720;
+
+    }
+
+    .serv {
+        width: 240px;
+        margin-top: 50px;
+
+    }
+
+    .serv-cont {
+
+        display: flex;
+        margin-top: -120px;
+        padding: 30px;
+
+        flex-direction: row;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    #projects {
+        height: fit-content;
+        display: flex;
+
+        gap: 30px;
+
+    }
+
+    #projects h1:first-child {
+
+
+        font-size: 45px;
+
+    }
+
+    .proj {
+
+        width: 400px;
+    }
+
+    #projects .proj-cont {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: -20px;
+
+    }
+
+    #projects button:last-child {
+
+        height: 40px;
+        margin-top: 30px;
+        padding: 10px 10px;
+    }
+
+    .proj-cont .proj img {
+        height: 300px;
+        width: 400px;
+        z-index: -2;
+        border-radius: 6px;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .proj:hover .layer {
+
+        opacity: 1;
+        /* Make the layer visible on hover */
+    }
+
+    #projects .proj-cont {
+        margin-top: 30px;
+    
+    }
+
+    .proj-cont .proj {
+        height: 300px;
+    }
+
+    .proj .layer {
+
+        height: fit-content;
+
+    }
+
+
+    #contact-me {
+        margin-top: 50px;
+        height: 720px;
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+
+    }
+
+    .contact-cont .contact-into {
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 70px;
+
+
+    }
+
+    .contact-cont {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+
+
+    }
+
+    .contact-cont .inp-in textarea {
+
+        padding: 5px;
+        height: 180px;
+        width: 90%;
+
+    }
+
+    .contact-cont .inp-in {
+        width: 100%;
+    }
+
+    .contact-cont .inp-in input {
+        padding: 5px;
+        width: 90%;
+        margin-right: 10px;
+
+        height: 25px;
+
+    }
+
+    .contact-cont .inp-in button {
+
+        margin-bottom: 40px;
+
+    }
+
+    .contact-cont .contact-into {
+        text-align: center;
+    }
+
+    .contact-cont .contact-into .inf {
+        margin-top: -25px;
+        margin-bottom: -10px;
+        text-align: left;
+        margin-left: 23%;
+    }
+
+    .contact-cont .contact-into>h1 {
+
+        font-size: 37px;
+
+    }
+
+    #about {
+        height: 750px;
+        margin-top: 50px;
+        width: 100%;
+
+    }
+
+    .info-data {
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .me-img img {
+        display: none;
+    }
+
+    #about .info-data h3 {
+        font-size: 45px;
+
+        font-weight: 720;
+
+
+    }
+
+    #about .info-data h4 {
+
+        font-size: 20px;
+        margin-top: 25px;
+        margin-bottom: 35px;
+    }
+
+    #about .info-data p {
+        width: fit-content;
+        margin: 10px;
+
+        text-align: left;
+
+    }
+
+    #about .info-data button {
+        width: 180px;
+
+
+
+        margin-left: -40px;
+    }
+
+}
+@media (max-width:780px) {
+    #nav-list {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+     
+        justify-content: center;
+        align-items: center;
+
+        margin-left:-15px;
+      
+        
+       border-top:gray 1px solid ;
+       
+       
+        width: 100%;
+        z-index: 400;
+        height: fit-content;
+        background-color: white;
+
+        text-align: center;
+
+        padding-top: 10px;
+        height: fit-content;
+
+    }
+ 
+    header nav li a {
+        font-size:17px;
+    }
+
+    main {
+        overflow: hidden;
+
+    }
+
+    body {
+        scroll-behavior: smooth;
+    }
+
+    #sec1 h3 {
+        font-family: sans-serif;
+    }
+
+    #sec1 h1 {
+        font-size: 50px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    #sec1 p {
+        font-size: 14px;
+        line-height: 22px;
+        margin-right: 10px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    #sec1 {
+        margin-top: 410px;
+
+        width: fit-content;
+    }
+
+    #home {
+        display: flex;
+        width: 100%;
+
+        gap: 100px;
+
+        flex-direction: column;
+
+        height: fit-content;
+
+    }
+
+    .prof-img img {
+        border-radius: 50%;
+        width: 200px;
+        height: 200px;
+        border: 3px solid black;
+        position: relative;
+        top:-40rem;
+
+
+    }
+
+    #services {
+
+        display: flex;
+        height: 1550px;
+        margin-top: 350px;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 200px;
+        flex-direction: column;
+    }
+
+    #services h1:first-child {
+        font-size: 37px;
+        font-weight: 720;
+
+    }
+
+    .serv-cont {
+        display: flex;
+        margin-top: -60px;
+        padding: 30px;
+        flex-direction: column;
+        gap: 30px;
+
+    }
+
+    #projects {
+        height: fit-content;
+        display: flex;
+      
+        gap: 30px;
+
+    }
+
+    #projects h1:first-child {
+
+margin-top:80px;
+        font-size: 37px;
+        margin-bottom: 30px;
+
+
+    }
+
+    #projects .proj-cont {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        flex-wrap: wrap;
+        margin-top: -20px;
+
+    }
+
+    #projects button:last-child {
+
+        height: 40px;
+        margin-top: 30px;
+        padding: 10px 10px;
+    }
+    #projects button:hover {
+
+      background-color: #4e8cff;
+    }
+
+    .proj-cont .proj img {
+        height: 300px;
+        width: 300px;
+        z-index: -2;
+        border-radius: 6px;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .proj:hover .layer {
+
+        opacity: 1;
+        /* Make the layer visible on hover */
+    }
+
+    .proj-cont .proj {
+        height: 300px;
+    }
+
+    .proj .layer {
+
+        height: 100%;
+
+    }
+
+
+    #contact-me {
+       
+        height: 950px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+
+    }
+
+    .contact-cont .contact-into {
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    .contact-cont {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    .contact-cont .inp-in textarea {
+        border-radius: 4px;
+        outline: none;
+        padding: 5px;
+        height: 180px;
+        margin-bottom: 20px;
+        outline: none;
+        border: 1px solid red;
+    }
+
+    .contact-cont .inp-in input {
+        padding: 5px;
+        width: 300px;
+
+
+        height: 25px;
+
+    }
+
+    .contact-cont .inp-in button {
+
+        margin-bottom: 40px;
+
+    }
+
+    .contact-cont .contact-into {
+        text-align: center;
+    }
+
+    .contact-cont .contact-into .inf {
+        margin-top: -25px;
+        margin-bottom: -10px;
+        text-align: left;
+        margin-left: 23%;
+    }
+
+    .contact-cont .contact-into>h1 {
+margin-top:30px ;
+        font-size: 37px;
+
+    }
+
+    #about {
+        height: 750px;
+        margin-top: 50px;
+        width: 100%;
+
+    }
+
+    .info-data {
+        justify-content: center;
+        align-items: center;
+        display: flex;
+
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .me-img img {
+        display: none;
+    }
+
+    #about .info-data h3 {
+        font-size: 37px;
+
+        font-weight: 720;
+
+
+    }
+
+    #about .info-data h4 {
+
+        font-size: 20px;
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    #about .info-data p {
+
+        width: fit-content;
+        margin: 10px;
+            margin-left:-6px;
+        text-align: left;
+
+    }
+
+    #about .info-data button {
+        width: 180px;
+
+margin-top: -5px;
+
+
+        margin-left: -20px;
+    }
+
+}
+
+a {
+    text-decoration: none;
+    color: var(--link-color-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode a {
+    color: var(--link-color-dark);
+}
+
+nav a:hover {
+    color: var(--accent-color-light);
+}
+
+body.dark-mode nav a:hover {
+    color: var(--accent-color-dark);
+}
+
+
+nav h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--accent-color-light);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav {
+    margin-top: -1px;
+    display: flex;
+    flex-direction: row;
+    background-color: transparent;
+    gap: 0px;
+    justify-content: space-around;
+    width: 100%;
+    height: 60px;
+    z-index: 200;
+
+    justify-content: space-between;
+    padding-left: 10px;
+  
+    align-items: center;
+    transition: all .45s ease;
+    position: fixed;
+}
+  
+nav ul {
+    padding-right: 10px;
+}
+
+.active {
+    color: var(--accent-color-light);
+}
+
+body.dark-mode .active {
+    color: var(--accent-color-dark);
+}
+
+/* Theme toggle styles */
+.theme-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle i {
+    font-size: 1.2rem;
+    color: var(--accent-color-light);
+    transition: color 0.3s ease, transform 0.5s ease;
+}
+
+body.dark-mode .theme-toggle i {
+    color: var(--accent-color-dark);
+}
+
+.dark-mode-icon, .light-mode-icon {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@media (max-width: 780px) {
+    .theme-toggle {
+        margin: 10px 0;
+    }
+    
+    .theme-toggle i {
+        font-size: 1.5rem; /* Larger icon on mobile for better tap target */
+    }
+}
